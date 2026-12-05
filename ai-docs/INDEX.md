@@ -14,7 +14,7 @@
 | ファイル | 内容 |
 |---|---|
 | [`architecture.md`](architecture.md) | 設計・ディレクトリ・機能仕様・npm scripts の正本（A11y のテンプレ固有事項は 3.22 節） |
-| [`git-branch-and-deploy.md`](git-branch-and-deploy.md) | develop／main 分離・本番 Environment／直書きガード |
+| [`git-branch-and-deploy.md`](git-branch-and-deploy.md) | テンプレは main のみ・案件は develop／main・本番 Environment／直書きガード |
 
 リポ固有の意思決定（ADR）が増えたら **`ai-docs/decisions/`** に置いてよい。**ADR の書き方・命名**はナレッジ [adr-workflow.md](/Users/yoshiaki/working/2026-04-23kn/wiki/adr-workflow.md)。汎用の考え方の例: [decision-minify-css-client-handoff.md](/Users/yoshiaki/working/2026-04-23kn/wiki/decision-minify-css-client-handoff.md)。
 

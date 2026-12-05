@@ -55,9 +55,11 @@ npm run dev
 3. **`npm install`**（開発・ビルド・hooks 用。FTP の Secrets だけ先に載せたい場合でも、後からでもよい）。
 4. **`env.deploy.example` を `.env.deploy` にコピー**し、`FTP_SERVER`・`FTP_USERNAME`・`FTP_PASSWORD` などを記入する（`.env.deploy` は git 管理外）。任意で `DISCORD_WEBHOOK`・`TEST_URL`。フォームをテスト環境で送信確認する場合は `FORM_MAIL_TO`・`FORM_MAIL_FROM`・`SITE_DOMAIN` も記入する（Actions がビルド後に `mail-config.local.php` を生成 — 詳細は [ai-docs/architecture.md](ai-docs/architecture.md) §3.25）。本番を使う案件は `PROD_FTP_*` も記入する（テスト `FTP_*` と同一アカウントは拒否）。
 5. **`gh auth login` 済み**を確認し、**`./scripts/setup-secrets.sh`** を実行して GitHub Actions の secrets に反映する（テストはリポジトリ Secrets、本番は Environment `production`）。
-6. **`develop` ブランチへ push** してテスト FTP（[`deploy.yml`](.github/workflows/deploy.yml)）を確認する。本番は `main` → [`deploy-production.yml`](.github/workflows/deploy-production.yml)。詳細は [ai-docs/git-branch-and-deploy.md](ai-docs/git-branch-and-deploy.md)。
+6. **`git branch develop main` で `develop` を切り**、`develop` へ push してテスト FTP（[`deploy.yml`](.github/workflows/deploy.yml)）を確認する。本番は `main` → [`deploy-production.yml`](.github/workflows/deploy-production.yml)。テンプレ本体は `main` のみ（`develop` は置かない）。詳細は [ai-docs/git-branch-and-deploy.md](ai-docs/git-branch-and-deploy.md)。
 
 ### ブランチとデプロイ
+
+テンプレ本体は `main` のみ。下表は**案件**向け。
 
 | ブランチ | workflow | 行き先 |
 |----------|----------|--------|
