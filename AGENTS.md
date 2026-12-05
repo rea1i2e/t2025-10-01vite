@@ -107,7 +107,7 @@
 | `src/assets/js/_theme-toggle.js` | **Demo用**。ライト/ダーク切り替えボタンのクリック処理。案件時は本ファイル削除と main.js の import 削除が必要 |
 | `.github/workflows/deploy.yml` | テスト FTP（`develop`）+ Discord 通知 |
 | `.github/workflows/deploy-production.yml` | 本番 FTP（`main`／Environment `production`）+ 直書きガード |
-| `ai-docs/git-branch-and-deploy.md` | develop／main 分離と本番ゲートの説明 |
+| `ai-docs/git-branch-and-deploy.md` | テンプレは main のみ・案件は develop／main・本番ゲートの説明 |
 | `ai-docs/session-log.md` | Cursor ↔ Claude Code 作業引き継ぎログ |
 | `ai-docs/session-handoff.md` | 引き継ぎ運用（`/handoff`・フック） |
 | `scripts/handoff-snapshot.sh` | フック共通の session-log 追記 |
