@@ -9,8 +9,10 @@
 }
 
 .p-demo__inner[data-size="large"] {
-  /* コンテンツ幅の上書き例（PC 標準 --inner より広い） */
-  max-width: rem(1200);
+  /* コンテンツ幅の上書き例（PC 標準 --inner より広い）。PC の範囲だけに効かせ、SP は .l-inner の最大幅のまま */
+  @include mq() {
+    max-width: rem(1200);
+  }
 }
 
 /* 1カラム section間余白80px */
