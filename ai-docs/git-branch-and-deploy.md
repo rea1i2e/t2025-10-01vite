@@ -29,7 +29,19 @@ Secrets は手元の `.env.deploy`（gitignore）を `scripts/setup-secrets.sh` 
 ## テンプレ本体での作業の流れ
 
 1. 作業ブランチで実装 → PR → `main`
-2. テンプレでは通常、テスト／本番 FTP は使わない（ホスト Secrets は案件側）
+2. テンプレ本体に `develop` は置かない。`deploy.yml` の push トリガーは案件向けの **`develop` のみ**のまま残す（テンプレの `main` マージでは自動デプロイしない）
+3. デモサイト（`t2025-10-01vite.rea1i2e.net`）へ載せるときは、`main` に入ったあと GitHub Actions で **`Deploy to FTP`（`deploy.yml`）を `workflow_dispatch` で手動実行**する（ブランチは `main`）。リポジトリ Secrets の `FTP_*` がデモ用
+4. 本番用 `deploy-production.yml`（`PROD_FTP_*`）はテンプレ本体では使わない（Secrets 未設定のままスキップで緑）。案件側の話
+
+### テンプレ本体 → デモサイト（正本）
+
+| 項目 | 内容 |
+|------|------|
+| いつ | デモに載せたい変更が **`main` に入ったあと**（毎回自動ではない。載せたいときだけ） |
+| なにを | Actions → **Deploy to FTP**（`.github/workflows/deploy.yml`）→ Run workflow |
+| どのブランチ | **`main`**（`workflow_dispatch`。push トリガーの `develop` は使わない） |
+| なぜ手動か | テンプレは `main` のみ運用。案件向けに残した `develop` push トリガーへ合わせるために `develop` を作らない |
+| やらないこと | テンプレに `develop` を切る／`deploy.yml` の push に無条件で `main` を足す（複製案件の契約を壊す） |
 
 ## 案件での作業の流れ
 
